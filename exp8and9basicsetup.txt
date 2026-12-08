@@ -1,0 +1,58 @@
+Build this topology: PC1 — Switch1 — R1 — R2 — R3 — Switch2 — PC2
+
+Use Copper Straight-Through cables for
+PC/switch and router/switch connections; use appropriate Ethernet links between routers. Check interface names with
+show ip interface brief.
+
+Device / Interface IP address Mask
+PC1 192.168.1.2 255.255.255.0
+R1 G0/0 192.168.1.1 255.255.255.0
+R1 G0/1 10.0.12.1 255.255.255.252
+R2 G0/0 10.0.12.2 255.255.255.252
+R2 G0/1 10.0.23.1 255.255.255.252
+R3 G0/0 10.0.23.2 255.255.255.252
+R3 G0/1 192.168.3.1 255.255.255.0
+PC2 192.168.3.2 255.255.255.0
+
+
+Configure R1 interfaces
+R1 interface commands — R1_interfaces.txt
+enable
+configure terminal
+interface g0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+interface g0/1
+ip address 10.0.12.1 255.255.255.252
+no shutdown
+end
+write memory
+
+Configure R2 interfaces
+R2 interface commands — R2_interfaces.txt
+enable
+configure terminal
+interface g0/0
+ip address 10.0.12.2 255.255.255.252
+no shutdown
+exit
+interface g0/1
+ip address 10.0.23.1 255.255.255.252
+no shutdown
+end
+write memory
+
+Configure R3 interfaces
+R3 interface commands — R3_interfaces.txt
+enable
+configure terminal
+interface g0/0
+ip address 10.0.23.2 255.255.255.252
+no shutdown
+exit
+interface g0/1
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+end
+write memory

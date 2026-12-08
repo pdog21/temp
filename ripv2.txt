@@ -1,0 +1,38 @@
+Configure RIP version 2 on the same topology. RIP is distance-vector, uses hop count, has a maximum usable hop
+count of 15 (16 means unreachable), and administrative distance 120.
+
+R1 RIP — 
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 192.168.1.0
+network 10.0.0.0
+end
+write memory
+
+R2 RIP —
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+end
+write memory
+
+R3 RIP — 
+enable
+configure terminal
+router rip
+version 2
+no auto-summary
+network 10.0.0.0
+network 192.168.3.0
+end
+write memory
+
+If reusing a router file previously configured for OSPF, remove OSPF with no router ospf 1 in global configuration
+mode. Verify with show ip route (R routes), show ip protocols, and PC1 ping 192.168.3.2. RIP uses UDP port
+520; Wireshark filter: rip or udp.port == 520.

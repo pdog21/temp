@@ -1,0 +1,31 @@
+use the same topolology mentioned in the exp8and9basicsetup.txt file
+
+Configure OSPF area 0 and verify routes between the two PCs. OSPF is link-state, uses cost, runs Dijkstra's SPF
+algorithm, and has administrative distance 110. Wildcard masks are the inverse of subnet masks.
+
+R1 OSPF — 
+enable
+configure terminal
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+network 10.0.12.0 0.0.0.3 area 0
+end
+write memory
+
+R2 OSPF — 
+enable
+configure terminal
+router ospf 1
+network 10.0.12.0 0.0.0.3 area 0
+network 10.0.23.0 0.0.0.3 area 0
+end
+write memory
+
+R3 OSPF — 
+enable
+configure terminal
+router ospf 1
+network 10.0.23.0 0.0.0.3 area 0
+network 192.168.3.0 0.0.0.255 area 0
+end
+write memory

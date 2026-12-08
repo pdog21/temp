@@ -1,0 +1,21 @@
+Topology: PC0 — Switch0 — R1 — Switch1 — PC1. Use straight-through cables. PC0: 192.168.10.2 / 255.255.255.128,
+gateway 192.168.10.1. PC1: 192.168.10.130 / 255.255.255.128, gateway 192.168.10.129.
+
+Router configuration —
+enable
+configure terminal
+interface g0/0
+ip address 192.168.10.1 255.255.255.128
+no shutdown
+exit
+interface g0/1
+ip address 192.168.10.129 255.255.255.128
+no shutdown
+exit
+end
+show ip interface brief
+show ip route
+write memory
+
+Test from PC0: ping 192.168.10.130. No dynamic routing protocol is needed because both subnets are directly
+connected to R1. Usable hosts for an ordinary subnet = 2^(32 − prefix) − 2.

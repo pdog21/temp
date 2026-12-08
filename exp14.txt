@@ -1,0 +1,17 @@
+1. Open Wireshark and choose the active Ethernet/Wi-Fi interface (loopback for local-only programs). 
+2. Start capture.
+3. Generate traffic: ping for IP/ICMP, run a TCP client/server program for TCP, and UDP transfer for UDP. 
+4. Stop capture.
+5. Apply filters below. 
+6. Expand the relevant protocol in Packet Details and record the fields.
+
+
+Protocol Display filter Fields to inspect
+Ethernet eth Source/destination MAC, EtherType
+IPv4 ip Source/destination IP, TTL, protocol
+TCP tcp Source/destination ports, sequence/ack numbers, flags
+UDP udp Source/destination ports, length, checksum
+
+
+Note: A normal Wi-Fi capture may show Ethernet-like frames. Raw 802.11 frames require monitor mode and a
+compatible adapter. Loopback captures may not contain an Ethernet II header.

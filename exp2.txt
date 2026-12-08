@@ -1,0 +1,61 @@
+3. Switch Port Configuration
+Open the switch → CLI and enter:
+
+
+enable
+configure terminal
+hostname S1
+
+interface fastEthernet 0/1
+description PC0
+switchport mode access
+switchport access vlan 1
+no shutdown
+exit
+
+interface fastEthernet 0/2
+description PC1
+switchport mode access
+switchport access vlan 1
+no shutdown
+exit
+
+end
+show interfaces status
+show vlan brief
+write memory
+
+4. Basic Router Configuration
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+interface gigabitEthernet 0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+end
+show ip interface brief
+write memory
+
+
+5. Networking Commands – Must Remember
+
+ping 192.168.1.2	Test connectivity
+pathping example.com	Check route and packet loss (Windows)
+ipconfig /all	Display IP configuration (Windows)
+ip addr	Display IP configuration (Linux)
+arp -a	Display ARP cache
+netstat -an	Display connections and ports
+nbtstat -n	Display local NetBIOS names
+nslookup example.com	DNS lookup
+route print	Display routing table (Windows)
+ip route	Display routing table (Linux)
+tracert example.com	Trace route (Windows)
+traceroute example.com	Trace route (Linux)
+nmap -sT 127.0.0.1	Scan local TCP ports
